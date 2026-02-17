@@ -1,0 +1,408 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "NurseMed Insights — Frontend Implementation Plan",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Build public content browsing UX with clear navigation, category landing pages, and article detail views.",
+      "acceptanceCriteria": [
+        "Home page renders a clear header/nav and links to the 4 main content sections (Nursing, Medical Facts, Medical Experience, Medical Business).",
+        "Each category has a dedicated page that lists articles for that category.",
+        "Users can open an article detail page from lists and return back via navigation/breadcrumbs."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell and routing for public pages: Home, Category, Article, and required static/monetization pages. Ensure navigation and back paths (breadcrumbs) are present and consistent."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared layout with header/nav (links to 4 categories + monetization + trust pages) and footer, used across all public routes."
+        },
+        {
+          "path": "frontend/src/components/content/CategoryCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable category card used on Home and category listings to present section entry points consistently."
+        },
+        {
+          "path": "frontend/src/components/content/ArticleList.tsx",
+          "operation": "create",
+          "description": "Create a reusable article list component (title, excerpt, cover image if present, tags, date) used on category pages and other lists."
+        },
+        {
+          "path": "frontend/src/components/content/ArticleCard.tsx",
+          "operation": "create",
+          "description": "Create an article preview card component for lists with consistent typography and spacing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Implement Home page: hero banner, intro copy, and 4 category entry sections (Nursing, Medical Facts, Medical Experience, Medical Business)."
+        },
+        {
+          "path": "frontend/src/pages/CategoryPage.tsx",
+          "operation": "create",
+          "description": "Implement category landing page: category icon + title, list of published articles filtered by category, and breadcrumb navigation."
+        },
+        {
+          "path": "frontend/src/pages/ArticlePage.tsx",
+          "operation": "create",
+          "description": "Implement article detail page: cover image (if set), title, excerpt, body sections, tags, dates, breadcrumb navigation back to category."
+        },
+        {
+          "path": "frontend/src/hooks/usePublicContent.ts",
+          "operation": "create",
+          "description": "Create React Query hooks to fetch categories, published articles, and article by slug using the existing backend actor from useActor()."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add admin dashboard UI with Internet Identity login and admin-only route protection for managing categories, articles, publishing, and site settings.",
+      "acceptanceCriteria": [
+        "Admin pages require login via Internet Identity; unauthenticated users cannot access admin routes.",
+        "Admin can create/edit an article including title, slug, excerpt, category, tags, cover image, and body content.",
+        "Admin can publish/unpublish an article; unpublished articles are not visible on public pages.",
+        "Admin can manage categories (create/rename/delete)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button using the selected authorization component’s frontend approach (Internet Identity via useInternetIdentity). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AdminRouteGuard.tsx",
+          "operation": "create",
+          "description": "Create an admin-only route guard that checks authentication and caller role/admin status via backend actor methods, and shows an access denied screen if unauthorized. Use the selected authorization component guidance for handling auth + role checks and clearing cached data on logout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminLayout.tsx",
+          "operation": "create",
+          "description": "Create admin layout (side nav + content area) used by admin pages, with clear links: Articles, Categories, Settings, Contact Submissions."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminDashboardPage.tsx",
+          "operation": "create",
+          "description": "Create a simple admin landing page with quick links and status (logged in name if available)."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminArticlesPage.tsx",
+          "operation": "create",
+          "description": "Create admin article list view with search/filter, published status, and actions (edit, publish/unpublish, delete) using backend capabilities."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminArticleEditorPage.tsx",
+          "operation": "create",
+          "description": "Create admin article editor page with fields: title, slug, excerpt, category, tags, author name, cover image upload/preview, and body (simple markdown/plain text sections)."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminCategoriesPage.tsx",
+          "operation": "create",
+          "description": "Create admin categories management UI (create, rename, delete) using backend capabilities."
+        },
+        {
+          "path": "frontend/src/hooks/useAdminContent.ts",
+          "operation": "create",
+          "description": "Create React Query hooks/mutations for admin content management (create/update/delete categories and articles, publish/unpublish), including error handling for authorization failures."
+        },
+        {
+          "path": "frontend/src/components/media/CoverImageUploader.tsx",
+          "operation": "create",
+          "description": "Add cover image upload UI for articles using the selected blob-storage component’s ExternalBlob representation for upload + direct URL preview. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminUserProfileGate.tsx",
+          "operation": "create",
+          "description": "Implement a lightweight profile setup prompt after first login (name capture) using authorization component guidance (getCallerUserProfile/saveCallerUserProfile) to avoid flashing. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire admin routes under a dedicated /admin area (dashboard, articles list, article editor, categories, settings, submissions) and wrap them with AdminRouteGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Make the site AdSense-ready with configurable placements and admin-managed AdSense settings; render ads only when configured.",
+      "acceptanceCriteria": [
+        "Admin can save AdSense configuration values in site settings (publisher ID and one or more ad slot IDs).",
+        "When AdSense is not configured, ad components render as empty or as non-intrusive placeholders (no runtime errors).",
+        "When configured, the frontend injects the required AdSense script and renders ad units in defined placements."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ads/AdSenseProvider.tsx",
+          "operation": "create",
+          "description": "Implement a provider/component that conditionally injects the AdSense script only when publisher ID (and required slot IDs, when available in settings) are configured; ensure safe no-op behavior otherwise."
+        },
+        {
+          "path": "frontend/src/components/ads/AdSlot.tsx",
+          "operation": "create",
+          "description": "Create a placement component for header/sidebar/in-article/footer that renders an ad unit only when configuration exists; otherwise renders a non-intrusive placeholder with no runtime errors."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminSettingsPage.tsx",
+          "operation": "create",
+          "description": "Create admin settings screen for site settings, including AdSense publisher ID and ad placement configuration inputs (and ad slot IDs once supported by backend settings)."
+        },
+        {
+          "path": "frontend/src/hooks/useSiteSettings.ts",
+          "operation": "create",
+          "description": "Create hooks to fetch/update site settings and expose derived flags like isAdSenseConfigured for safe rendering."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Wire defined ad placements into the layout (header and footer) and provide a sidebar slot for pages that support it; ensure ads render only when configured."
+        },
+        {
+          "path": "frontend/src/pages/ArticlePage.tsx",
+          "operation": "modify",
+          "description": "Add an in-article ad placement that renders only when configured and does not disrupt reading flow."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire AdminSettingsPage into the /admin route tree and ensure it is guarded by AdminRouteGuard."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add monetization pages for Affiliate/Resources, Sponsorship/Advertise, and Donations/Support driven by editable site settings/resources.",
+      "acceptanceCriteria": [
+        "Affiliate/Resources page exists and supports rendering a list of external links with titles and optional descriptions stored in backend settings or content.",
+        "Sponsorship/Advertise page exists with editable copy and a contact method (either a stored contact form message or a listed email/social handle stored in settings).",
+        "Donations/Support page exists with editable copy and one or more external links stored in settings.",
+        "A disclosure section is visible on the Affiliate/Resources page (editable text in settings)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AffiliateResourcesPage.tsx",
+          "operation": "create",
+          "description": "Implement Affiliate/Resources page: render affiliate/resource links from backend capabilities and show an editable disclosure section."
+        },
+        {
+          "path": "frontend/src/pages/SponsorshipAdvertisePage.tsx",
+          "operation": "create",
+          "description": "Implement Sponsorship/Advertise page: render editable copy from site settings and show contact method information when configured."
+        },
+        {
+          "path": "frontend/src/pages/DonationsSupportPage.tsx",
+          "operation": "create",
+          "description": "Implement Donations/Support page: render editable copy and external link(s) from site settings when configured."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminAffiliateResourcesPage.tsx",
+          "operation": "create",
+          "description": "Create admin UI to add/edit/delete affiliate/resource links using backend capabilities."
+        },
+        {
+          "path": "frontend/src/hooks/useAffiliateResources.ts",
+          "operation": "create",
+          "description": "Create hooks to fetch and manage affiliate/resources list (admin mutations + public query)."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminSettingsPage.tsx",
+          "operation": "modify",
+          "description": "Extend settings UI to include editable copy for Sponsorship and Donations pages (and any external link fields backed by settings once available)."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Add navigation entries to Affiliate/Resources, Sponsorship/Advertise, and Donations/Support pages in header/footer as appropriate."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register public routes for monetization pages and add an admin route for Affiliate/Resources management (guarded)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add trust/compliance pages with footer links, admin-editable page bodies, and a Contact form plus admin submissions view.",
+      "acceptanceCriteria": [
+        "Footer contains links to About, Contact, Privacy Policy, Terms of Use, and Medical Disclaimer.",
+        "Admin can edit the content for each of these pages in the admin dashboard and changes appear on the public site.",
+        "Contact page includes a form that stores messages in the backend (name, email, message, timestamp) and an admin view to read submissions."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/StaticPage.tsx",
+          "operation": "create",
+          "description": "Create a shared static page renderer used for About, Privacy Policy, Terms of Use, and Medical Disclaimer; content is loaded from site settings."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "create",
+          "description": "Implement Contact page with editable intro copy from settings plus a contact form that invokes a backend capability to store submissions; include success/error states."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminContactSubmissionsPage.tsx",
+          "operation": "create",
+          "description": "Create admin view to read contact submissions from a backend capability when available; include empty/loading/error states."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminSettingsPage.tsx",
+          "operation": "modify",
+          "description": "Add editors for About, Contact intro, Privacy Policy, Terms of Use, and Medical Disclaimer bodies in site settings."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Add footer links to About, Contact, Privacy Policy, Terms of Use, and Medical Disclaimer."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Register public routes for About, Contact, Privacy Policy, Terms of Use, Medical Disclaimer, and an admin route for viewing submissions (guarded)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement basic SEO-friendly behavior: slug-based article URLs, per-page titles, and meta descriptions.",
+      "acceptanceCriteria": [
+        "Article URLs use the stored slug and render a unique document title including the article title.",
+        "Article pages render a meta description using the excerpt (or a derived snippet if excerpt is missing).",
+        "Public content pages are accessible without authentication and do not depend on admin-only APIs."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/seo/Seo.tsx",
+          "operation": "create",
+          "description": "Create a small SEO helper component to set document title and meta description on route changes (article pages use excerpt-derived description)."
+        },
+        {
+          "path": "frontend/src/pages/ArticlePage.tsx",
+          "operation": "modify",
+          "description": "Set document title and meta description for articles using Seo component; ensure slug routing is used for fetching/rendering."
+        },
+        {
+          "path": "frontend/src/pages/CategoryPage.tsx",
+          "operation": "modify",
+          "description": "Set category page document titles (e.g., 'Nursing — NurseMed Insights') using Seo component."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Set home page document title and a general meta description using Seo component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Apply a cohesive professional medical/nursing theme with high readability and teal/green accents across all pages.",
+      "acceptanceCriteria": [
+        "All core pages (Home, Category, Article, About/Contact/Policy pages, Admin) share a consistent header/footer and typography scale.",
+        "Design emphasizes readability (comfortable line length, adequate font size, clear headings).",
+        "Color palette avoids blue/purple as the primary branding colors and uses a consistent accent color throughout."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add global base styles for typography scale, readable line lengths, neutral backgrounds, and teal/green accent variables; ensure consistent spacing and headings."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout grid, max-width reading container, and shared header/footer styles suitable for a clinical publication aesthetic."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminLayout.tsx",
+          "operation": "modify",
+          "description": "Align admin layout styling with the public theme (typography, spacing, accents) while keeping a distinct admin navigation pattern."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Provide a starter content set via admin seeding tools so at least 8 published articles exist across the 4 categories.",
+      "acceptanceCriteria": [
+        "At least 8 articles exist and are published: minimum 2 per category.",
+        "Articles include titles, excerpts, and properly formatted body sections (headings + paragraphs).",
+        "At least one article includes a 'not medical advice' reminder and links to the Medical Disclaimer page."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/content/starterContent.ts",
+          "operation": "create",
+          "description": "Add a frontend-maintained starter content dataset (categories + at least 8 articles) written in neutral informational English; include at least one 'not medical advice' reminder referencing the Medical Disclaimer page."
+        },
+        {
+          "path": "frontend/src/components/admin/SeedStarterContentButton.tsx",
+          "operation": "create",
+          "description": "Create an admin-only action that seeds categories and articles by calling backend capabilities (createCategory/createArticle/publishArticle) using the starter content dataset; handle idempotency/partial-seed states in UI."
+        },
+        {
+          "path": "frontend/src/pages/admin/AdminDashboardPage.tsx",
+          "operation": "modify",
+          "description": "Add a prominent admin-only 'Seed starter content' section using SeedStarterContentButton."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Render generated static images (logo, category icons, hero banner) from public assets and use them in header and category pages.",
+      "acceptanceCriteria": [
+        "Generated images are stored under frontend/public/assets/generated and are referenced by the UI without backend involvement.",
+        "Header displays the generated logo.",
+        "Each category page displays its corresponding generated icon."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/logo-nursemed.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated logo asset at frontend/public/assets/generated/logo-nursemed.dim_512x512.png and ensure it is referenced as a static public asset (no backend involvement)."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-nursing.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated Nursing icon asset at frontend/public/assets/generated/icon-nursing.dim_256x256.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-medical-facts.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated Medical Facts icon asset at frontend/public/assets/generated/icon-medical-facts.dim_256x256.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-medical-experience.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated Medical Experience icon asset at frontend/public/assets/generated/icon-medical-experience.dim_256x256.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/icon-medical-business.dim_256x256.png",
+          "operation": "create",
+          "description": "Add the generated Medical Business icon asset at frontend/public/assets/generated/icon-medical-business.dim_256x256.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/hero-medical.dim_1600x600.png",
+          "operation": "create",
+          "description": "Add the generated hero banner asset at frontend/public/assets/generated/hero-medical.dim_1600x600.png."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Render the generated logo from frontend/public/assets/generated/logo-nursemed.dim_512x512.png in the header."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Use the hero banner frontend/public/assets/generated/hero-medical.dim_1600x600.png in the Home hero section."
+        },
+        {
+          "path": "frontend/src/pages/CategoryPage.tsx",
+          "operation": "modify",
+          "description": "Display the correct generated category icon (frontend/public/assets/generated/icon-*.dim_256x256.png) at the top of each category page."
+        }
+      ]
+    }
+  ]
+}

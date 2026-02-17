@@ -1,0 +1,222 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-public-facing-content-website-focused-on-nursing-medical-facts-medical-experience-and-medical-business-with-clear-navigation-and-category-landing-pages",
+      "featureTitle": "Create a public-facing content website focused on nursing, medical facts, medical experience, and medical business, with clear navigation and category landing pages.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/pages/ArticlePage.tsx",
+        "frontend/src/pages/CategoryPage.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-an-admin-dashboard-ui-to-create-edit-publish-unpublish-and-delete-articles-and-categories-and-to-edit-site-settings-with-access-restricted-to-authenticated-admin-principals-via-internet-identity",
+      "featureTitle": "Add an admin dashboard UI to create, edit, publish/unpublish, and delete articles and categories, and to edit site settings, with access restricted to authenticated admin principals via Internet Identity.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/AdminRouteGuard.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/media/CoverImageUploader.tsx",
+        "frontend/src/pages/admin/AdminArticleEditorPage.tsx",
+        "frontend/src/pages/admin/AdminArticlesPage.tsx",
+        "frontend/src/pages/admin/AdminCategoriesPage.tsx",
+        "frontend/src/pages/admin/AdminDashboardPage.tsx",
+        "frontend/src/pages/admin/AdminLayout.tsx",
+        "frontend/src/pages/admin/AdminUserProfileGate.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-make-the-site-adsense-ready-by-adding-configurable-ad-placements-e-g-header-sidebar-in-article-footer-and-a-settings-screen-where-the-admin-can-store-adsense-publisher-id-and-ad-slot-ids-and-render-ads-only-when-configured",
+      "featureTitle": "Make the site AdSense-ready by adding configurable ad placements (e.g., header, sidebar/in-article, footer) and a settings screen where the admin can store AdSense publisher ID and ad slot IDs, and render ads only when configured.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ads/AdSlot.tsx",
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/pages/ArticlePage.tsx",
+        "frontend/src/pages/admin/AdminSettingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-additional-monetization-pages-sections-for-non-adsense-revenue-methods-an-affiliate-resources-page-link-list-with-disclosure-a-sponsorship-advertise-page-and-a-donations-support-page-copy-external-link-fields-managed-in-site-settings",
+      "featureTitle": "Add additional monetization pages/sections for non-AdSense revenue methods: an Affiliate/Resources page (link list with disclosure), a Sponsorship/Advertise page, and a Donations/Support page (copy + external link fields managed in site settings).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/pages/AffiliateResourcesPage.tsx",
+        "frontend/src/pages/DonationsSupportPage.tsx",
+        "frontend/src/pages/SponsorshipAdvertisePage.tsx",
+        "frontend/src/pages/admin/AdminAffiliateResourcesPage.tsx",
+        "frontend/src/pages/admin/AdminSettingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-essential-trust-compliance-pages-and-site-footer-links-about-contact-privacy-policy-terms-of-use-and-medical-disclaimer-allow-admin-to-edit-the-body-text-for-these-pages-in-site-settings",
+      "featureTitle": "Add essential trust/compliance pages and site footer links: About, Contact, Privacy Policy, Terms of Use, and Medical Disclaimer; allow admin to edit the body text for these pages in site settings.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/StaticPage.tsx",
+        "frontend/src/pages/admin/AdminContactSubmissionsPage.tsx",
+        "frontend/src/pages/admin/AdminSettingsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-basic-seo-friendly-behavior-for-a-content-site-human-readable-slugs-page-titles-meta-descriptions-per-article-and-an-indexable-public-structure-no-auth-required-for-reading-published-content",
+      "featureTitle": "Implement basic SEO-friendly behavior for a content site: human-readable slugs, page titles, meta descriptions per article, and an indexable public structure (no-auth required for reading published content).",
+      "files": [
+        "frontend/src/components/seo/Seo.tsx",
+        "frontend/src/pages/ArticlePage.tsx",
+        "frontend/src/pages/CategoryPage.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-cohesive-visual-theme-suitable-for-a-professional-medical-nursing-publication-clean-clinical-layout-high-readability-typography-neutral-backgrounds-with-teal-green-accents-and-enforce-consistent-spacing-and-components-across-pages",
+      "featureTitle": "Apply a cohesive visual theme suitable for a professional medical/nursing publication (clean clinical layout, high readability typography, neutral backgrounds with teal/green accents), and enforce consistent spacing and components across pages.",
+      "files": [
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/src/pages/admin/AdminLayout.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-starter-content-set-at-least-8-published-articles-across-the-4-categories-written-in-neutral-informational-english-with-clear-headings-and-explicit-medical-disclaimer-reminders-where-appropriate",
+      "featureTitle": "Add a starter content set (at least 8 published articles across the 4 categories) written in neutral informational English with clear headings and explicit medical disclaimer reminders where appropriate.",
+      "files": [
+        "frontend/src/components/admin/SeedStarterContentButton.tsx",
+        "frontend/src/content/starterContent.ts",
+        "frontend/src/pages/admin/AdminDashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-render-generated-static-images-logo-and-simple-category-icons-from-the-frontend-public-assets-directory-and-use-them-in-the-header-and-category-pages",
+      "featureTitle": "Render generated static images (logo and simple category icons) from the frontend public assets directory and use them in the header and category pages.",
+      "files": [
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/pages/CategoryPage.tsx",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

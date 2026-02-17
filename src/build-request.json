@@ -1,0 +1,218 @@
+{
+  "kind": "build_request",
+  "title": "Nursing & Medical Content Website with AdSense-ready Monetization",
+  "projectName": "NurseMed Insights",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a public-facing content website focused on nursing, medical facts, medical experience, and medical business, with clear navigation and category landing pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Creat a website for me related to nursing, medical facts, medical experience, medical business to generate adsense from Google and earning from others waya"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page renders a clear header/nav and links to the 4 main content sections (Nursing, Medical Facts, Medical Experience, Medical Business).",
+        "Each category has a dedicated page that lists articles for that category.",
+        "Users can open an article detail page from lists and return back via navigation/breadcrumbs."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a basic CMS data model and API in the Motoko backend for managing content: categories, articles (title, slug, cover image, excerpt, body, tags, author name, created/updated timestamps, published flag), and site settings.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Creat a website for me related to nursing, medical facts, medical experience, medical business to generate adsense from Google and earning from others waya"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query methods to list categories and list/paginate published articles (optionally filtered by category/tag).",
+        "Backend exposes a query method to fetch a single published article by slug.",
+        "Backend exposes update methods to create/update/delete categories and articles, and to update site settings.",
+        "All data persists across canister upgrades using stable storage (no migration file unless required by later schema changes)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add an admin dashboard UI to create, edit, publish/unpublish, and delete articles and categories, and to edit site settings, with access restricted to authenticated admin principals via Internet Identity.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Creat a website for me related to nursing, medical facts, medical experience, medical business to generate adsense from Google and earning from others waya"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin pages require login via Internet Identity; unauthenticated users cannot access admin routes.",
+        "Admin can create/edit an article including title, slug, excerpt, category, tags, cover image, and body content.",
+        "Admin can publish/unpublish an article; unpublished articles are not visible on public pages.",
+        "Admin can manage categories (create/rename/delete)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Make the site AdSense-ready by adding configurable ad placements (e.g., header, sidebar/in-article, footer) and a settings screen where the admin can store AdSense publisher ID and ad slot IDs, and render ads only when configured.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "generate adsense from Google"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Admin can save AdSense configuration values in site settings (publisher ID and one or more ad slot IDs).",
+        "When AdSense is not configured, ad components render as empty or as non-intrusive placeholders (no runtime errors).",
+        "When configured, the frontend injects the required AdSense script and renders ad units in defined placements."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add additional monetization pages/sections for non-AdSense revenue methods: an Affiliate/Resources page (link list with disclosure), a Sponsorship/Advertise page, and a Donations/Support page (copy + external link fields managed in site settings).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "earning from others waya"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Affiliate/Resources page exists and supports rendering a list of external links with titles and optional descriptions stored in backend settings or content.",
+        "Sponsorship/Advertise page exists with editable copy and a contact method (either a stored contact form message or a listed email/social handle stored in settings).",
+        "Donations/Support page exists with editable copy and one or more external links stored in settings.",
+        "A disclosure section is visible on the Affiliate/Resources page (editable text in settings)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Add essential trust/compliance pages and site footer links: About, Contact, Privacy Policy, Terms of Use, and Medical Disclaimer; allow admin to edit the body text for these pages in site settings.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "related to nursing, medical facts, medical experience, medical business"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Footer contains links to About, Contact, Privacy Policy, Terms of Use, and Medical Disclaimer.",
+        "Admin can edit the content for each of these pages in the admin dashboard and changes appear on the public site.",
+        "Contact page includes a form that stores messages in the backend (name, email, message, timestamp) and an admin view to read submissions."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Implement basic SEO-friendly behavior for a content site: human-readable slugs, page titles, meta descriptions per article, and an indexable public structure (no-auth required for reading published content).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "generate adsense from Google"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Article URLs use the stored slug and render a unique document title including the article title.",
+        "Article pages render a meta description using the excerpt (or a derived snippet if excerpt is missing).",
+        "Public content pages are accessible without authentication and do not depend on admin-only APIs."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Apply a cohesive visual theme suitable for a professional medical/nursing publication (clean clinical layout, high readability typography, neutral backgrounds with teal/green accents), and enforce consistent spacing and components across pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All core pages (Home, Category, Article, About/Contact/Policy pages, Admin) share a consistent header/footer and typography scale.",
+        "Design emphasizes readability (comfortable line length, adequate font size, clear headings).",
+        "Color palette avoids blue/purple as the primary branding colors and uses a consistent accent color throughout."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add a starter content set (at least 8 published articles across the 4 categories) written in neutral informational English with clear headings and explicit medical disclaimer reminders where appropriate.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "nursing, medical facts, medical experience, medical business"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 8 articles exist and are published: minimum 2 per category.",
+        "Articles include titles, excerpts, and properly formatted body sections (headings + paragraphs).",
+        "At least one article includes a 'not medical advice' reminder and links to the Medical Disclaimer page."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Render generated static images (logo and simple category icons) from the frontend public assets directory and use them in the header and category pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are stored under frontend/public/assets/generated and are referenced by the UI without backend involvement.",
+        "Header displays the generated logo.",
+        "Each category page displays its corresponding generated icon."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Use Internet Identity for authentication; do not add third-party auth providers.",
+    "Do not modify files under frontend/src/components/ui or other immutable paths; compose these components instead.",
+    "Do not rely on external databases or third-party email/SMS/push providers."
+  ],
+  "nonGoals": [
+    "Implementing real-time chat or real-time updates.",
+    "Integrating external newsletter/email delivery services.",
+    "Building a fully featured WYSIWYG rich-text editor; a simple markdown/plain-text editor is sufficient for article body unless otherwise requested.",
+    "Guaranteeing Google AdSense approval; the app should be technically AdSense-ready and configurable."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Minimal medical/nursing site logo mark with text 'NurseMed Insights' (logo-nursemed.dim_512x512.png)",
+      "Simple flat icon of a nurse cap (icon-nursing.dim_256x256.png)",
+      "Simple flat icon of a clipboard with medical facts sheet (icon-medical-facts.dim_256x256.png)",
+      "Simple flat icon of a stethoscope over a speech bubble (icon-medical-experience.dim_256x256.png)",
+      "Simple flat icon of a hospital/clinic building with a small chart (icon-medical-business.dim_256x256.png)",
+      "Wide hero banner with abstract clean medical shapes, neutral background with teal accents (hero-medical.dim_1600x600.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

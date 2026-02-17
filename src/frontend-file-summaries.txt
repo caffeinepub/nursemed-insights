@@ -1,0 +1,5 @@
+{
+  "frontend/src/components/media/CoverImageUploader.tsx": "Component for uploading and managing article cover images using ExternalBlob with upload progress tracking and preview display.",
+  "frontend/src/components/admin/SeedStarterContentButton.tsx": "Admin component that seeds the database with starter categories and articles from the predefined content dataset.",
+  "frontend/src/content/starterContent.ts": "Contains predefined starter content with 8 sample articles across 4 medical/nursing categories for initial site population."
+}
